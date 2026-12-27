@@ -1,8 +1,20 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { LogoutButton } from "./LogoutButton";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Admin · PV Montage",
+  applicationName: "Admin",
+  manifest: "/admin-pwa/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Admin",
+    statusBarStyle: "default",
+  },
+  icons: {
+    icon: "/admin-pwa/besik-192.png",
+    apple: [{ url: "/admin-pwa/besik-180.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
